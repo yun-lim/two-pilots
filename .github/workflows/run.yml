@@ -1,0 +1,24 @@
+name: Render robot path
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run simulation
+        run: python main.py
+      - name: Upload robot path
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-path
+          path: out/path.svg
